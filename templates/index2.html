@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speech to Sign</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            background: url('static/img.PNG') no-repeat center center/cover;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: auto;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #detectedText {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+            color: #444;
+        }
+
+        #signImage {
+            display: none;
+            width: 200px;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 2px solid #ddd;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-button {
+            display: inline-block;
+            margin-top: 20px;
+            background-color: #28a745;
+            padding: 10px 15px;
+            font-size: 16px;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+
+    
+
+    <div class="container">
+        <h1>Speech to Sign Language</h1>
+        <button onclick="recordSpeech()">🎤 Record Speech</button>
+        <p id="detectedText">Detected Text: </p>
+        <img id="signImage" />
+        
+        <br>
+        <a href="/" class="back-button">⬅ Go Back to Home</a>
+    </div>
+
+    <script>
+        function recordSpeech() {
+            fetch('/speech-to-sign', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById("detectedText").innerText = "Detected Text: " + data.text;
+                    showImagesOneByOne(data.images);
+                });
+        }
+
+        function showImagesOneByOne(images) {
+            let index = 0;
+            let imgElement = document.getElementById("signImage");
+
+            function showNextImage() {
+                if (index < images.length) {
+                    imgElement.src = images[index];
+                    imgElement.style.display = "block";
+                    index++;
+                    setTimeout(showNextImage, 800); // 0.8s delay
+                }
+            }
+
+            if (images.length > 0) {
+                setTimeout(showNextImage, 800);
+            }
+        }
+    </script>
+
+</body>
+</html>

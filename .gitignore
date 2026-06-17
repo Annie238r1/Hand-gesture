@@ -1,0 +1,6 @@
+best.pt
+*.mp4
+*.mp3
+*.apk
+*.ipynb
+__pycache__/
